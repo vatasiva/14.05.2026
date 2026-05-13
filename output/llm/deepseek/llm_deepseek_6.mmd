@@ -1,0 +1,8 @@
+flowchart TD
+Start6([Старт]) --> Input6[/Ввод массива A и n/] --> InitSwap6[swapped = истина] --> CheckSwap6{swapped?}
+CheckSwap6 -- Да --> ResetSwap6[swapped = ложь] --> InitJ6[j = 0] --> CheckJ6{ j < n-1? }
+CheckJ6 -- Да --> Compare6{ A[j] > A[j+1]? }
+Compare6 -- Да --> Swap6[Поменять A[j] и A[j+1]] --> SetSwap6[swapped = истина] --> IncJ6[ j = j + 1 ] --> CheckJ6
+Compare6 -- Нет --> IncJ6
+CheckJ6 -- Нет --> CheckSwap6
+CheckSwap6 -- Нет --> Output6[/Вывод отсортированного массива/] --> End6([Конец])

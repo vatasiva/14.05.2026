@@ -1,0 +1,8 @@
+flowchart TD
+Start7([Старт]) --> Input7[/Ввод массива A, n и x/] --> Init7[left = 0, right = n-1] --> Loop7{ left <= right? }
+Loop7 -- Да --> Mid7[mid = (left+right)/2] --> EqCheck7{ A[mid] == x? }
+EqCheck7 -- Да --> Output7[/Вывод индекса mid/] --> End7([Конец])
+EqCheck7 -- Нет --> LessCheck7{ A[mid] < x? }
+LessCheck7 -- Да --> Left7[left = mid+1] --> Loop7
+LessCheck7 -- Нет --> Right7[right = mid-1] --> Loop7
+Loop7 -- Нет --> NotFound7[/Вывод "не найден"/] --> End7

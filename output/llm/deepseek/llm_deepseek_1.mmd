@@ -1,0 +1,4 @@
+flowchart TD
+Start1([Старт]) --> Input1[/Ввод a и b/] --> Check1{b != 0?}
+Check1 -- Да --> Calc1[Вычислить остаток от a на b] --> Assign1[Присвоить a = b, b = остаток] --> Check1
+Check1 -- Нет --> Output1[/Вывод a как НОД/] --> End1([Конец])

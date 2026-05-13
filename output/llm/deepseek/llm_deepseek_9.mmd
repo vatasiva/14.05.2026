@@ -1,0 +1,6 @@
+flowchart TD
+Start9([Старт]) --> Input9[/Ввод URL/] --> DNS9[Выполнение DNS-запроса] --> IPCheck9{IP получен?}
+IPCheck9 -- Нет --> ErrDNS9[/Вывод ошибки DNS/] --> End9([Конец])
+IPCheck9 -- Да --> TCP9[Установка TCP/TLS соединения] --> HTTP9[Отправка HTTP GET запроса] --> StatusCheck9{Статус ответа 200?}
+StatusCheck9 -- Нет --> ErrStatus9[/Вывод ошибки/] --> End9
+StatusCheck9 -- Да --> Load9[Загрузка HTML/CSS/JS] --> Render9[Рендеринг страницы] --> Output9[/Вывод результата страницы/] --> End9

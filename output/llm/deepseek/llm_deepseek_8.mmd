@@ -1,0 +1,8 @@
+flowchart TD
+Start8([Старт]) --> InitAttempt8[счётчик попыток = 0] --> Input8[/Ввод логина и пароля/] --> UserCheck8{Пользователь найден?}
+UserCheck8 -- Нет --> ErrUser8[/Вывод ошибки/] --> End8([Конец])
+UserCheck8 -- Да --> HashCheck8{Хэш верен?}
+HashCheck8 -- Да --> Session8[Создание сессии] --> Success8[/Вывод "доступ разрешён"/] --> End8
+HashCheck8 -- Нет --> IncAttempt8[счётчик = счётчик + 1] --> LimitCheck8{счётчик > лимит?}
+LimitCheck8 -- Да --> Block8[Блокировка аккаунта] --> ErrBlock8[/Вывод ошибки/] --> End8
+LimitCheck8 -- Нет --> Input8
